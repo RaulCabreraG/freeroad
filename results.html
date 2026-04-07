@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Free Road - Results</title>
+    <link rel="stylesheet" href="travel_recommendation.css" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div id="logo-container">
+        <img src="logo.png" alt="Free Road Logo" id="logo" />
+      </div>
+      <div id="links-container">
+        <a href="travel_recommendation.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div id="search">
+        <input
+          type="text"
+          placeholder="Enter a destination or keyword"
+          id="search-input"
+        />
+        <button id="search-button">Search</button>
+        <button id="clear-button">Clear</button>
+      </div>
+    </nav>
+    <div id="content-home">
+      <div id="hero-results"></div>
+      <div id="social-media">
+        <a href="#">
+          <img src="facebook.png" alt="Facebook Icon" />
+        </a>
+        <a href="#">
+          <img src="twitter.png" alt="Twitter Icon" />
+        </a>
+        <a href="#">
+          <img src="instagram.png" alt="Instagram Icon" />
+        </a>
+        <a href="#">
+          <img src="youtube.png" alt="Youtube Icon" />
+        </a>
+      </div>
+    </div>
+  </body>
+  <script src="travel_recommendation.js"></script>
+  <script>
+    window.onload = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const termToSearch = urlParams.get('search');
+      if (termToSearch) {
+        fetchData(termToSearch);
+      } else {
+        document.querySelector('#hero-results').innerHTML =
+          '<p style="color:white;">No search term provided.</p>';
+      }
+    };
+  </script>
+</html>
